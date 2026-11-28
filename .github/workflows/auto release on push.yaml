@@ -1,6 +1,9 @@
 name: Release automático en push
 
-on: [push]
+on: 
+  - push:
+      - branches:
+          - master
 
 permissions:
   contents: write
@@ -65,6 +68,6 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           tag: ${{ steps.version.outputs.new_tag }}
           prerelease: ${{ steps.version.outputs.prerelease == 'true' }}
-          # generateReleaseNotes: true
-          body: ${{ steps.version.outputs.changelog }}
+          generateReleaseNotes: true
+          # body: ${{ steps.version.outputs.changelog }}
           artifacts: ${{ github.workspace }}/build/android/*.apk, ${{ github.workspace }}/build/linux/*.x86_64, ${{ github.workspace }}/patch/*.pck
