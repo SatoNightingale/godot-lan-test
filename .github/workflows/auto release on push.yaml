@@ -1,4 +1,4 @@
-name: Release automático en push
+name: Release automático en push a master
 
 on: 
   push:
