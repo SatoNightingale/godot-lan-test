@@ -34,6 +34,7 @@ jobs:
     name: Llamar al workflow de construcción
     needs: tag-info
     uses: ./.github/workflows/reusable-build.yaml
+    secrets: inherit
     with:
       version: ${{ needs.tag-info.outputs.version }}
       body: ${{ needs.tag-info.outputs.body }}
