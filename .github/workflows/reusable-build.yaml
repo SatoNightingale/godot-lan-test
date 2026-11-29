@@ -1,0 +1,74 @@
+name: Construir assets y publicar
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+      body:
+        type: string
+        required: false
+        default: ""
+      prerelease:
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-publish:
+    runs-on: ubuntu-latest
+    name: Exportar archivos del juego y publicar release
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v5
+
+      - name: Instalar Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: "4.6.1"
+          use-dotnet: false
+          include-templates: true
+
+      - name: Actualizar version y crear archivo override.cfg
+        id: create_override
+        run: godot --headless --quit --script "ci_tools/override_version.gd" -- ${{ inputs.version }}
+
+      - name: Exportar presets
+        id: export
+        env:
+          PRERELEASE: "${{ inputs.prerelease }}"
+          VERSION_TAG: "${{ inputs.version }}"
+          KEYSTORE_B64: "${{ secrets.RELEASE_KEYSTORE_B64 }}"
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: "${{ secrets.RELEASE_KEYSTORE_USER }}"
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: "${{ secrets.RELEASE_KEYSTORE_PASSWORD }}"
+        run: bash ci_tools/export_presets.sh
+
+      - name: Crear release
+        uses: ncipollo/release-action@v1.21.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag: ${{ inputs.version }}
+          prerelease: ${{ inputs.prerelease }}
+          generateReleaseNotes: true
+          body: ${{ inputs.body }}
+          artifacts: ${{ github.workspace }}/build/android/*.apk, ${{ github.workspace }}/build/linux/*.x86_64, ${{ github.workspace }}/patch/*.pck
+
+
+
+
+      # - name: Exportar presets
+      #   id: export
+      #   uses: firebelley/godot-export@v8.0.0
+      #   with:
+      #     godot_executable_download_url: https://github.com/godotengine/godot/releases/download/4.6.1-stable/Godot_v4.6.1-stable_linux.x86_64.zip
+      #     godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/4.6.1-stable/Godot_v4.6.1-stable_export_templates.tpz
+      #     relative_project_path: ./
+      #     use_preset_export_path: true
+      #     export_debug: true
+      #     # archive_output: true
+      #     cache: true
