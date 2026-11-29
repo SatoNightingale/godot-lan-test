@@ -24,8 +24,8 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           # Conventional commits: fix -> patch, feat -> minor, BREAKING CHANGE -> major
           default_bump: patch
-          release_branches: master
-          pre_release_branches: development
+          # release_branches: master
+          # pre_release_branches: development
           tag_prefix: v
           append_to_pre_release_tag: beta
 
@@ -67,7 +67,7 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           tag: ${{ steps.version.outputs.new_tag }}
-          prerelease: ${{ steps.version.outputs.prerelease == 'true' }}
+          prerelease: true
           generateReleaseNotes: true
-          # body: ${{ steps.version.outputs.changelog }}
+          body: ${{ steps.version.outputs.changelog }}
           artifacts: ${{ github.workspace }}/build/android/*.apk, ${{ github.workspace }}/build/linux/*.x86_64, ${{ github.workspace }}/patch/*.pck
