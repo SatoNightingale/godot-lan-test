@@ -12,3 +12,5 @@ PAT_token
 addons/better-tile-editor/
 .directory
 title.psd
+ci_tools/delete test tags and releases.sh
+github_output.txt
