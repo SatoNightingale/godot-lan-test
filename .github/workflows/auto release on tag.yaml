@@ -10,7 +10,6 @@ permissions:
 
 jobs:
   tag-info:
-    if: ${{ github.ref == 'refs/heads/master' }}
     name: Obtener informacion de la tag
     runs-on: ubuntu-latest
     outputs:
@@ -20,8 +19,19 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Verificar que el tag pertenece a master
+        run: |
+          if ! git branch -r --contains ${{ github.sha }} | grep -q 'origin/master'; then
+            echo "::error::Tag no subido en master, abortando ejecucion"
+            exit 1
+          fi
+
       - name: Fetch tags
         run: git fetch --tags --force origin
+      
       - name: Exportar version y contenido
         id: version
         run: |
