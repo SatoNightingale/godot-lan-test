@@ -14,6 +14,14 @@ on:
         type: boolean
         required: false
         default: true
+    secrets:
+      RELEASE_KEYSTORE_B64:
+        required: true
+      RELEASE_KEYSTORE_USER:
+        required: true
+      RELEASE_KEYSTORE_PASSWORD:
+        required: true
+
 
 permissions:
   contents: write

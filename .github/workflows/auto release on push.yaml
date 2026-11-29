@@ -33,7 +33,8 @@ jobs:
     name: Llamar al workflow de construcción
     needs: version
     uses: ./.github/workflows/reusable-build.yaml
+    secrets: inherit
     with:
       version: ${{ needs.version.outputs.version }}
       body: ${{ needs.version.outputs.body }}
-      prerelease: true
+      prerelease: false
