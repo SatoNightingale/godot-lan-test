@@ -36,4 +36,4 @@ jobs:
     with:
       version: ${{ needs.version.outputs.version }}
       body: ${{ needs.version.outputs.body }}
-      prerelease: true
+      prerelease: false
