@@ -22,7 +22,6 @@ on:
       RELEASE_KEYSTORE_PASSWORD:
         required: true
 
-
 permissions:
   contents: write
 
@@ -65,9 +64,6 @@ jobs:
           generateReleaseNotes: true
           body: ${{ inputs.body }}
           artifacts: ${{ github.workspace }}/build/android/*.apk, ${{ github.workspace }}/build/linux/*.x86_64, ${{ github.workspace }}/patch/*.pck
-
-
-
 
       # - name: Exportar presets
       #   id: export

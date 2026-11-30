@@ -29,9 +29,10 @@ fi
 # Exportar
 echo "$PRESETS" | while IFS=$'\t' read -r NAME EXPORT_PATH; do
   if [ -n "$NAME" ]; then
-    echo "::notice::Exportando preset: $NAME -> $EXPORT_PATH como $export_type"
+    echo -e "::group::\e[34mExportando preset: $NAME -> $EXPORT_PATH como $export_type\e[39m"
     mkdir -p "$(dirname "$EXPORT_PATH")"
     godot --headless --export-$export_type "$NAME" "$EXPORT_PATH"
+    echo "::endgroup::"
   fi
 done
 

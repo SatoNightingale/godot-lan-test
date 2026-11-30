@@ -13,4 +13,6 @@ addons/better-tile-editor/
 .directory
 title.psd
 ci_tools/delete test tags and releases.sh
+ci_tools/Instrucciones para push.md
 github_output.txt
+release-notes.md
