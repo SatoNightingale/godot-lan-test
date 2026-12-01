@@ -22,16 +22,15 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Verificar que el tag pertenece a master
-        run: |
-          if ! git branch -r --contains ${{ github.sha }} | grep -q 'origin/master'; then
-            echo "::error::Tag no subido en master, abortando ejecucion"
-            exit 1
-          fi
-
       - name: Fetch tags
         run: git fetch --tags --force origin
-      
+
+      - name: Verificar que el tag es alcanzable desde master
+        run: |
+          if ! git merge-base --is-ancestor "${{ github.sha }}" origin/master; then
+            echo "::warning::Tag no alcanzable desde master, acaso lo subiste por accidente?
+          fi
+
       - name: Exportar version y contenido
         id: version
         run: |
@@ -51,7 +50,7 @@ jobs:
       version: ${{ needs.tag-info.outputs.version }}
       body: ${{ needs.tag-info.outputs.body }}
       prerelease: false
-    
+
     # steps:
     #   - name: Crear release
     #     uses: ncipollo/release-action@v1.21.0

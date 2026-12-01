@@ -1,6 +1,6 @@
 name: Release menor en push
 
-on: 
+on:
   push:
     branches:
       - master
@@ -15,10 +15,28 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.new_tag }}
       body: ${{ steps.version.outputs.changelog }}
+      has_tag: ${{ steps.check_tag.outputs.tagged }}
 
     steps:
+      - name: checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - run: git fetch --tags --force
+
+      - name: Verificar que el push no tiene tags
+        id: check_tag
+        run: |
+          if git tag --points-at ${{ github.sha }} | grep -q .; then
+            echo "tagged=true" >> $GITHUB_OUTPUT
+          else
+            echo "tagged=false" >> $GITHUB_OUTPUT
+          fi
+
       - name: Calcular nueva version
         id: version
+        if: steps.check_tag.outputs.tagged == 'false'
         uses: mathieudutour/github-tag-action@v6.2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -32,6 +50,7 @@ jobs:
   construir-publicar:
     name: Llamar al workflow de construcción
     needs: version
+    if: needs.version.outputs.has_tag == 'false'
     uses: ./.github/workflows/reusable-build.yaml
     secrets: inherit
     with:
