@@ -37,5 +37,7 @@ echo "$PRESETS" | while IFS=$'\t' read -r NAME EXPORT_PATH; do
 done
 
 # Exportar parche
+echo -e "::group::\e[34mExportando archivo pck\e[39m"
 mkdir -p patch
 godot --headless --export-pack "Android (universal)" ./patch/patch-"$VERSION_CLEAN".pck
+echo "::endgroup::"
