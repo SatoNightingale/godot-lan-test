@@ -28,7 +28,7 @@ jobs:
       - name: Verificar que el tag es alcanzable desde master
         run: |
           if ! git merge-base --is-ancestor "${{ github.sha }}" origin/master; then
-            echo "::warning::Tag no alcanzable desde master, acaso lo subiste por accidente?
+            echo "::warning::Tag no alcanzable desde master, acaso lo subiste por accidente?"
           fi
 
       - name: Exportar version y contenido
